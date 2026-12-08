@@ -1,0 +1,77 @@
+### Custom ###
+*.http
+genesis-core/src/main/resources/genesis-core.properties
+
+### Gradle ###
+.gradle
+!gradle/wrapper/gradle-wrapper.jar
+
+### Build ###
+**/build/
+generated
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+**/out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### macOS ###
+.DS_Store
+/tmp/
+/output/
+/.intellijPlatform/
+
+### Ny Antema logfix
+/_log-fix/
+
+web-genesis/node_modules/
+
+genesis-api\build
+genesis-vsc
+
+### Site vitrine (anciens .gitignore du site, de web-genesis et de deploy) ###
+# Siteback : contexte de génération (contient le mot de passe de la base) et build Maven
+Siteback/genesis-context.json
+Siteback/Siteback/target/
+# web-genesis : builds Nuxt et logs
+web-genesis/.nuxt/
+web-genesis/.output/
+web-genesis/.data/
+web-genesis/.nitro/
+web-genesis/.cache/
+web-genesis/logs/
+**/*.log
+# Secrets : fichiers .env, mot de passe de l'admin, jar copié pour Docker
+**/.env
+**/.env.*
+!**/.env.example
+deploy/.htpasswd
+deploy/genesis-api/genesis-api.jar
+/graphify-out
+
+web-genesis/database/

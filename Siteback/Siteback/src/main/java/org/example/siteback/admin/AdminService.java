@@ -130,8 +130,8 @@ public class AdminService {
 		demande.setAdmin(admin);
 		demande.setDate(LocalDateTime.now());
 		demande.setStatus(status(TStatus.EN_ATTENTE));
-		// demande.setTokenConfirmation(empreinteCode(cle, code));
-		// demande.setTokenSession(Tokens.sha256(cle));
+		demande.setTokenConfirmation(empreinteCode(cle, code));
+		demande.setTokenSession(Tokens.sha256(cle));
 		demande.setDateExpiration(LocalDateTime.now().plus(parametres.dureeCode()));
 		connecteRepository.save(demande);
 		mailService.envoyerCode(admin.getEmail(), code, demande.getDate().format(DATE_FR));
@@ -180,7 +180,7 @@ public class AdminService {
 		}
 		essais.remove(cleHash);
 		viderJetons(demande);                                  // code utilisable une seule fois
-		etape(demande.getAdmin(), TStatus.CONNECTE, cleHash, LocalDateTime.now().plus(parametres.dureeCode()));
+		etape(demande.getAdmin(), TStatus.CONNECTE, cleHash, LocalDateTime.now().plus(parametres.dureeSession()));
 		return demande.getAdmin().getEmail();
 	}
 
